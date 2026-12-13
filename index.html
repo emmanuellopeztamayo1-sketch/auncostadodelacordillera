@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#5c826b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Comité A un Costado de la Cordillera</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sage: #5c826b;
+      --sage-dark: #456652;
+      --sage-light: #e8f1eb;
+      --slate: #243642;
+      --slate-soft: #4a5d6a;
+      --snow: #f5f7f6;
+      --white: #ffffff;
+      --terracotta: #c85a32;
+      --terracotta-light: #fbece6;
+      --amber: #d9822b;
+      --amber-light: #fef5e7;
+      --border: #dde5e0;
+      --shadow: 0 4px 16px rgba(36, 54, 66, 0.07);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--snow);
+      color: var(--slate);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .hidden { display: none !important; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 16px; border-radius: 10px; border: none; font-weight: 600;
+      font-size: 0.9rem; cursor: pointer; transition: all 0.2s; font-family: inherit;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--sage); color: var(--white); }
+    .btn-primary:hover { background: var(--sage-dark); }
+    .btn-secondary { background: var(--sage-light); color: var(--sage-dark); }
+    .btn-secondary:hover { background: #d8e8de; }
+    .btn-danger { background: var(--terracotta); color: var(--white); }
+    .btn-danger:hover { background: #a84825; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--slate); }
+    .btn-outline:hover { background: var(--snow); }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-full { width: 100%; }
+
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .badge-ok { background: var(--sage-light); color: var(--sage-dark); }
+    .badge-pending { background: var(--amber-light); color: var(--amber); }
+    .badge-alert { background: var(--terracotta-light); color: var(--terracotta); }
+    .badge-neutral { background: #e6ece9; color: var(--slate-soft); }
+    .pill-count {
+      background: var(--terracotta); color: #fff; font-size: 0.7rem;
+      padding: 2px 7px; border-radius: 999px; margin-left: auto; font-weight: 800;
+    }
+
+    .card {
+      background: var(--white); border-radius: var(--radius); padding: 20px;
+      box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--slate);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+
+    input, select, textarea {
+      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-family: inherit; font-size: 0.95rem;
+      background: var(--white); color: var(--slate); outline: none; transition: border 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--sage); }
+    label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 5px; color: var(--slate-soft); }
+    .form-group { margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    /* LOGIN */
+    #login-screen {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      background: linear-gradient(155deg, var(--slate) 0%, #34524a 55%, var(--sage) 100%);
+    }
+    .login-card {
+      background: var(--white); width: 100%; max-width: 410px; padding: 32px 28px;
+      border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); text-align: center;
+    }
+    .logo-circle {
+      width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 16px;
+      overflow: hidden; border: 4px solid var(--sage-light); background: var(--sage-light);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .login-card h1 { font-size: 1.32rem; font-weight: 800; color: var(--slate); margin-bottom: 4px; }
+    .login-card p { font-size: 0.86rem; color: var(--slate-soft); margin-bottom: 22px; }
+    .login-form { text-align: left; }
+    .login-hint { font-size: 0.78rem; color: var(--slate-soft); margin-top: 14px; }
+
+    /* APP SHELL */
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 265px; background: var(--slate); color: var(--white);
+      display: flex; flex-direction: column; padding: 20px 14px;
+      position: fixed; top: 0; bottom: 0; left: 0; z-index: 40;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px; padding: 4px 8px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 14px;
+    }
+    .brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--sage); background: var(--white); }
+    .brand-text h2 { font-size: 0.9rem; font-weight: 700; line-height: 1.25; }
+    .brand-text span { font-size: 0.74rem; color: #a7c4b3; }
+
+    .nav-list { list-style: none; flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+    .nav-btn {
+      width: 100%; background: transparent; border: none; color: #cfd9df;
+      padding: 10px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+      display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left;
+      transition: all 0.15s; font-family: inherit;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+    .nav-btn.active { background: var(--sage); color: var(--white); }
+
+    .user-box {
+      padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .user-meta { font-size: 0.8rem; overflow: hidden; }
+    .user-meta strong { display: block; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 155px; }
+    .user-meta span { color: #a7c4b3; font-size: 0.74rem; }
+
+    .main-area { flex: 1; margin-left: 265px; padding: 24px 28px 94px; max-width: 1160px; }
+    .top-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+    }
+    .top-header h1 { font-size: 1.45rem; font-weight: 800; color: var(--slate); }
+
+    /* Mobile Header & Bottom Nav */
+    .mobile-header {
+      display: none; position: sticky; top: 0; z-index: 35;
+      background: var(--slate); color: var(--white); padding: 11px 14px;
+      align-items: center; justify-content: space-between;
+    }
+    .mobile-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
+      background: var(--white); border-top: 1px solid var(--border);
+      padding: 6px 2px; justify-content: space-around; box-shadow: 0 -4px 12px rgba(0,0,0,0.06);
+      overflow-x: auto;
+    }
+    .m-nav-btn {
+      background: none; border: none; color: var(--slate-soft); font-size: 0.65rem;
+      font-weight: 600; display: flex; flex-direction: column; align-items: center;
+      gap: 2px; padding: 5px 6px; border-radius: 8px; cursor: pointer; font-family: inherit;
+      min-width: 48px;
+    }
+    .m-nav-btn.active { color: var(--sage-dark); background: var(--sage-light); }
+    .m-nav-btn span.ico { font-size: 1.15rem; }
+
+    /* KPIs & Shortcuts */
+    .kpi-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 4px;
+    }
+    .kpi-card span { font-size: 0.77rem; color: var(--slate-soft); font-weight: 600; }
+    .kpi-card strong { font-size: 1.25rem; color: var(--slate); font-weight: 800; }
+
+    .shortcut-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .shortcut-card {
+      border-radius: 16px; padding: 18px; color: var(--white); text-decoration: none;
+      display: flex; align-items: center; gap: 14px; cursor: pointer; border: none;
+      text-align: left; font-family: inherit; transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 6px 18px rgba(36,54,66,0.12);
+    }
+    .shortcut-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(36,54,66,0.18); }
+    .shortcut-ico { font-size: 1.9rem; background: rgba(255,255,255,0.18); width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .shortcut-text strong { display: block; font-size: 1rem; font-weight: 800; }
+    .shortcut-text small { font-size: 0.78rem; opacity: 0.9; }
+
+    .bank-box {
+      background: linear-gradient(135deg, var(--sage-light) 0%, #f4f9f6 100%);
+      border: 1.5px solid #c7ddd0; border-radius: var(--radius); padding: 18px; margin-bottom: 18px;
+    }
+    .bank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin: 12px 0 4px; font-size: 0.87rem; }
+    .bank-item span { display: block; font-size: 0.74rem; color: var(--slate-soft); }
+    .bank-item strong { color: var(--slate); word-break: break-word; }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+    .filter-pill {
+      padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: var(--white); font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--slate-soft);
+    }
+    .filter-pill.active { background: var(--sage); color: var(--white); border-color: var(--sage); }
+
+    .item-list { display: flex; flex-direction: column; gap: 12px; }
+    .item-row {
+      padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--white); display: flex; flex-direction: column; gap: 6px;
+    }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .item-meta { font-size: 0.78rem; color: var(--slate-soft); }
+
+    .emergency-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; }
+    .em-card {
+      text-decoration: none; color: var(--white); padding: 15px; border-radius: 12px;
+      display: flex; flex-direction: column; gap: 3px; font-weight: 700; transition: transform 0.15s;
+    }
+    .em-card:hover { transform: translateY(-2px); }
+    .em-card small { font-weight: 500; opacity: 0.9; font-size: 0.78rem; }
+
+    .poll-opt {
+      margin-top: 8px; border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; cursor: pointer; position: relative; overflow: hidden;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .poll-opt:hover { border-color: var(--sage); }
+    .poll-bar { position: absolute; left: 0; top: 0; bottom: 0; background: var(--sage-light); z-index: 0; transition: width 0.4s ease; }
+    .poll-opt span { position: relative; z-index: 1; font-size: 0.88rem; font-weight: 600; }
+
+    .upload-box { border: 2px dashed #b9cec1; border-radius: 12px; padding: 16px; text-align: center; background: #fafdfb; cursor: pointer; }
+    .upload-preview { max-height: 170px; border-radius: 10px; margin-top: 10px; max-width: 100%; }
+
+    /* Modal Comprobante */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(36, 54, 66, 0.65); z-index: 95;
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-box {
+      background: var(--white); border-radius: 18px; padding: 24px; max-width: 420px; width: 100%;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25); text-align: center;
+    }
+
+    #toast {
+      position: fixed; bottom: 82px; right: 16px; left: 16px; max-width: 380px; margin: 0 auto; z-index: 99;
+      background: var(--slate); color: var(--white); padding: 12px 18px; text-align: center;
+      border-radius: 12px; font-size: 0.88rem; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .loader-overlay {
+      position: fixed; inset: 0; background: rgba(255,255,255,0.75);
+      display: flex; align-items: center; justify-content: center; z-index: 90;
+      backdrop-filter: blur(2px);
+    }
+    .spinner {
+      width: 42px; height: 42px; border: 4px solid var(--sage-light);
+      border-top-color: var(--sage); border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 860px) {
+      .sidebar { display: none; }
+      .mobile-header { display: flex; }
+      .mobile-nav { display: flex; }
+      .main-area { margin-left: 0; padding: 16px 14px 92px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader" class="loader-overlay hidden"><div class="spinner"></div></div>
+  <div id="toast" class="hidden"></div>
+
+  <!-- MODAL COMPROBANTE DIGITAL -->
+  <div id="modal-recibo" class="modal-backdrop hidden" onclick="if(event.target===this) cerrarRecibo()">
+    <div class="modal-box">
+      <div style="font-size:2.4rem; margin-bottom:6px;">✅</div>
+      <h3 style="color:var(--sage-dark); margin-bottom:4px;">Comprobante de Cuota Al Día</h3>
+      <p style="font-size:0.8rem; color:var(--slate-soft); margin-bottom:16px;">Comité "A un Costado de la Cordillera"</p>
+      <div id="recibo-body" style="text-align:left; background:var(--snow); padding:14px; border-radius:12px; font-size:0.88rem; margin-bottom:16px;"></div>
+      <button class="btn btn-primary btn-full" onclick="cerrarRecibo()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <section id="login-screen">
+    <div class="login-card">
+      <div class="logo-circle">
+        <img id="login-logo" src="logo.png" alt="Logo Comité" onerror="this.style.display='none'; document.getElementById('logo-fallback-1').classList.remove('hidden');">
+        <span id="logo-fallback-1" class="hidden" style="font-size:2.4rem;">🏔️</span>
+      </div>
+      <h1>A un Costado de la Cordillera</h1>
+      <p>Comité de Desarrollo y Seguridad Vecinal • Macul</p>
+
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label for="login-casa">Número de Casa</label>
+          <input type="text" id="login-casa" placeholder="Ej: 4111-B, 4179-H o 4099" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="login-pin">PIN de Acceso</label>
+          <input type="password" id="login-pin" inputmode="numeric" placeholder="••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Ingresar al Portal</button>
+      </form>
+      <div class="login-hint">PIN inicial por defecto: <strong>1234</strong> (puedes cambiarlo en Mi Perfil).</div>
+    </div>
+  </section>
+
+  <!-- APP PRINCIPAL -->
+  <div id="app-screen" class="hidden">
+    <header class="mobile-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img id="mob-logo" src="logo.png" alt="Logo" style="width:34px;height:34px;border-radius:50%;object-fit:cover;background:#fff;" onerror="this.style.display='none'">
+        <div>
+          <div style="font-weight:700; font-size:0.88rem;">Costado Cordillera</div>
+          <div id="mob-user-label" style="font-size:0.72rem; color:#a7c4b3;"></div>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-sm btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.3);" onclick="switchTab('perfil')">👤</button>
+        <button class="btn btn-sm btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.3);" onclick="logout()">Salir</button>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img id="side-logo" src="logo.png" alt="Logo" onerror="this.style.display='none'">
+          <div class="brand-text">
+            <h2>A un Costado de la Cordillera</h2>
+            <span>Comité Macul</span>
+          </div>
+        </div>
+
+        <ul class="nav-list">
+          <li><button class="nav-btn active" data-tab="avisos" onclick="switchTab('avisos')">📢 Inicio y Avisos</button></li>
+          <li><button class="nav-btn" data-tab="cuotas" onclick="switchTab('cuotas')">💳 Cuotas y Caja <span id="badge-pending-cuotas" class="pill-count hidden">0</span></button></li>
+          <li><button class="nav-btn" data-tab="seguridad" onclick="switchTab('seguridad')">🛡️ Seguridad y Patentes</button></li>
+          <li><button class="nav-btn" data-tab="incidencias" onclick="switchTab('incidencias')">🛠️ Incidencias</button></li>
+          <li><button class="nav-btn" data-tab="documentos" onclick="switchTab('documentos')">🗳️ Comité y Votaciones</button></li>
+          <li><button class="nav-btn" data-tab="directorio" onclick="switchTab('directorio')">🏪 Emprendimientos</button></li>
+          <li><button class="nav-btn" data-tab="perfil" onclick="switchTab('perfil')">👤 Mi Perfil y Patentes</button></li>
+          <li id="nav-admin-item" class="hidden"><button class="nav-btn" data-tab="admin" onclick="switchTab('admin')">⚙️ Administración</button></li>
+        </ul>
+
+        <div class="user-box">
+          <div class="user-meta">
+            <strong id="side-user-name">Vecino</strong>
+            <span id="side-user-role">Casa</span>
+          </div>
+          <button class="btn btn-sm btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.25);" onclick="logout()">Salir</button>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <div class="top-header">
+          <h1 id="page-title">Inicio y Avisos</h1>
+          <button class="btn btn-secondary btn-sm" onclick="loadAllData()">🔄 Actualizar</button>
+        </div>
+
+        <!-- TAB 1: INICIO Y AVISOS -->
+        <section id="tab-avisos" class="tab-content">
+          <div id="dashboard-summary" class="grid-3" style="margin-bottom:16px;"></div>
+
+          <div class="shortcut-grid">
+            <button class="shortcut-card" style="background:linear-gradient(135deg,#243642,#355163);" onclick="abrirApp('porton')">
+              <div class="shortcut-ico">🚪</div>
+              <div class="shortcut-text"><strong id="home-porton-lbl">Portón XHouse</strong><small>Abrir app del portón</small></div>
+            </button>
+            <button class="shortcut-card" style="background:linear-gradient(135deg,#456652,#5c826b);" onclick="abrirApp('camaras')">
+              <div class="shortcut-ico">📹</div>
+              <div class="shortcut-text"><strong id="home-camaras-lbl">Cámaras Hikvision</strong><small>Abrir Hik-Connect</small></div>
+            </button>
+          </div>
+
+          <div id="admin-aviso-box" class="card hidden">
+            <div class="card-title">Publicar Nuevo Aviso Oficial</div>
+            <form id="form-aviso">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Título</label>
+                  <input type="text" id="aviso-titulo" placeholder="Ej: Reunión vecinal o mantención" required>
+                </div>
+                <div class="form-group">
+                  <label>Prioridad</label>
+                  <select id="aviso-prioridad">
+                    <option value="Normal">Normal</option>
+                    <option value="Importante">Importante</option>
+                    <option value="Urgente">Urgente</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Mensaje</label>
+                <textarea id="aviso-mensaje" rows="3" placeholder="Escribe el comunicado para los vecinos..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Publicar Aviso</button>
+            </form>
+          </div>
+
+          <div class="card-title" style="margin-top:8px;">📢 Comunicados Oficiales</div>
+          <div id="lista-avisos" class="item-list"></div>
+        </section>
+
+        <!-- TAB 2: CUOTAS Y TRANSPARENCIA DE CAJA -->
+        <section id="tab-cuotas" class="tab-content hidden">
+          <!-- Transparencia de Caja -->
+          <div class="grid-3" style="margin-bottom:16px;" id="caja-kpis"></div>
+
+          <!-- Datos Bancarios -->
+          <div class="bank-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <strong style="color:var(--sage-dark); font-size:1rem;">🏦 Datos para Transferencia</strong>
+              <button class="btn btn-primary btn-sm" onclick="copiarDatosBancarios()">📋 Copiar Datos</button>
+            </div>
+            <div class="bank-grid" id="bank-details"></div>
+          </div>
+
+          <!-- Formulario Informar Pago -->
+          <div class="card">
+            <div class="card-title">Informar Pago de Cuota / Cámaras</div>
+            <form id="form-pago">
+              <div class="grid-3">
+                <div class="form-group">
+                  <label>Concepto a pagar</label>
+                  <select id="pago-concepto" onchange="actualizarMontoPorConcepto()">
+                    <option value="Cuota Pasaje ($5.000)">Cuota Pasaje ($5.000)</option>
+                    <option value="Cámaras ($2.000)">Cámaras ($2.000)</option>
+                    <option value="Cuota + Cámaras ($7.000)">Cuota + Cámaras ($7.000)</option>
+                    <option value="Otro monto">Otro monto</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Mes / Periodo</label>
+                  <input type="month" id="pago-periodo" required>
+                </div>
+                <div class="form-group">
+                  <label>Monto ($)</label>
+                  <input type="number" id="pago-monto" value="5000" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Comprobante (Cámara o Galería)</label>
+                <div class="upload-box" onclick="document.getElementById('pago-archivo').click()">
+                  <div style="font-size:1.5rem;">📸</div>
+                  <div style="font-weight:600; color:var(--sage-dark); margin-top:4px;">Toca para tomar foto o elegir de tu galería</div>
+                  <input type="file" id="pago-archivo" accept="image/*" class="hidden" onchange="comprimirImagen(event, 'pago')">
+                  <img id="pago-preview" class="upload-preview hidden" alt="Vista previa">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Comentario opcional</label>
+                <input type="text" id="pago-nota" placeholder="Ej: Transferido desde cuenta de familiar">
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Enviar Comprobante para Aprobación</button>
+            </form>
+          </div>
+
+          <!-- Historial de Cuotas -->
+          <div class="card">
+            <div class="card-title"><span id="cuotas-list-title">Historial de Cuotas</span></div>
+            <div id="admin-cuotas-filters" class="filter-bar hidden">
+              <button class="filter-pill active" onclick="setCuotaFilter('Todos', this)">Todos</button>
+              <button class="filter-pill" onclick="setCuotaFilter('Pendiente', this)">Pendientes</button>
+              <button class="filter-pill" onclick="setCuotaFilter('Aprobado', this)">Aprobados</button>
+              <button class="filter-pill" onclick="setCuotaFilter('Rechazado', this)">Rechazados</button>
+              <input type="text" id="buscar-cuota" placeholder="Buscar casa o nombre..." style="max-width:200px; padding:6px 12px; font-size:0.84rem;" oninput="renderCuotas()">
+            </div>
+            <div id="lista-cuotas" class="item-list"></div>
+          </div>
+
+          <!-- Egresos del Pasaje (Transparencia) -->
+          <div class="card">
+            <div class="card-title">🧾 Gastos y Egresos del Pasaje (Transparencia)</div>
+            <div id="admin-egreso-box" class="hidden" style="background:var(--snow); padding:14px; border-radius:12px; margin-bottom:14px; border:1px solid var(--border);">
+              <strong style="display:block; margin-bottom:10px; font-size:0.92rem;">Registrar Nuevo Gasto</strong>
+              <form id="form-egreso">
+                <div class="grid-3">
+                  <div class="form-group">
+                    <label>Categoría</label>
+                    <select id="egr-cat">
+                      <option value="Internet / Luz Cámaras">Internet / Luz Cámaras</option>
+                      <option value="Mantención Portón">Mantención Portón</option>
+                      <option value="Luminaria / Eléctrico">Luminaria / Eléctrico</option>
+                      <option value="Mejoras Pasaje">Mejoras Pasaje</option>
+                      <option value="Otro">Otro</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Monto ($)</label>
+                    <input type="number" id="egr-monto" placeholder="25000" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Fecha</label>
+                    <input type="date" id="egr-fecha" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Descripción</label>
+                  <input type="text" id="egr-desc" placeholder="Ej: Pago mensual Internet cámaras" required>
+                </div>
+                <div class="form-group">
+                  <label>Foto de Boleta / Factura (opcional)</label>
+                  <input type="file" id="egr-archivo" accept="image/*" onchange="comprimirImagen(event, 'egreso')">
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Guardar Egreso</button>
+              </form>
+            </div>
+            <div id="lista-egresos" class="item-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: SEGURIDAD, APPS Y PATENTES -->
+        <section id="tab-seguridad" class="tab-content hidden">
+          <div class="card">
+            <div class="card-title">🔐 Accesos Directos del Pasaje</div>
+            <div class="shortcut-grid" style="margin-bottom:0;">
+              <button class="shortcut-card" style="background:linear-gradient(135deg,#243642,#355163);" onclick="abrirApp('porton')">
+                <div class="shortcut-ico">🚪</div>
+                <div class="shortcut-text"><strong id="sec-porton-lbl">Portón XHouse</strong><small>Abrir app XHouse IoT</small></div>
+              </button>
+              <button class="shortcut-card" style="background:linear-gradient(135deg,#456652,#5c826b);" onclick="abrirApp('camaras')">
+                <div class="shortcut-ico">📹</div>
+                <div class="shortcut-text"><strong id="sec-camaras-lbl">Cámaras Hikvision</strong><small>Abrir app Hik-Connect</small></div>
+              </button>
+              <button class="shortcut-card" style="background:linear-gradient(135deg,#a83224,#c85a32);" onclick="enviarAlertaVecinal()">
+                <div class="shortcut-ico">🚨</div>
+                <div class="shortcut-text"><strong>Alerta Vecinal</strong><small>Enviar aviso por WhatsApp</small></div>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>🚗 Buscador de Patentes de Residentes</span>
+              <button class="btn btn-secondary btn-sm" onclick="switchTab('perfil')">+ Mis Patentes</button>
+            </div>
+            <p style="font-size:0.84rem; color:var(--slate-soft); margin-bottom:12px;">
+              ¿Un auto tapando una salida o con luces encendidas? Busca la patente para saber de qué casa es.
+            </p>
+            <div class="form-group">
+              <input type="text" id="buscar-patente" placeholder="Escribe la patente (ej: ABCD12)..." style="text-transform:uppercase;" oninput="renderPatentes()">
+            </div>
+            <div id="lista-patentes" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">📞 Teléfonos de Emergencia</div>
+            <div class="emergency-grid">
+              <a href="tel:133" class="em-card" style="background:#1e6b3a;">🚓 Carabineros <small>Llamar al 133</small></a>
+              <a href="tel:132" class="em-card" style="background:#b83227;">🚒 Bomberos <small>Llamar al 132</small></a>
+              <a href="tel:131" class="em-card" style="background:#24689c;">🚑 Ambulancia <small>Llamar al 131</small></a>
+              <a href="tel:1444" class="em-card" style="background:var(--slate);">🛡️ Seguridad Macul <small>Llamar al 1444</small></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: INCIDENCIAS -->
+        <section id="tab-incidencias" class="tab-content hidden">
+          <div class="card">
+            <div class="card-title">Reportar Problema o Mantención</div>
+            <form id="form-incidencia">
+              <div class="form-group">
+                <label>Categoría</label>
+                <select id="inc-categoria">
+                  <option value="Portón / Acceso">Portón / Acceso</option>
+                  <option value="Cámaras / Seguridad">Cámaras / Seguridad</option>
+                  <option value="Luminaria / Electricidad">Luminaria / Electricidad</option>
+                  <option value="Áreas Verdes / Pasaje">Áreas Verdes / Pasaje</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Descripción detallada</label>
+                <textarea id="inc-descripcion" rows="3" placeholder="Indica ubicación exacta y qué ocurrió..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label>Foto del problema (opcional)</label>
+                <div class="upload-box" onclick="document.getElementById('inc-archivo').click()">
+                  <div style="font-weight:600; color:var(--sage-dark);">📷 Adjuntar foto desde cámara o galería</div>
+                  <input type="file" id="inc-archivo" accept="image/*" class="hidden" onchange="comprimirImagen(event, 'incidencia')">
+                  <img id="inc-preview" class="upload-preview hidden" alt="Vista previa">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Enviar Reporte</button>
+            </form>
+          </div>
+          <div id="lista-incidencias" class="item-list"></div>
+        </section>
+
+        <!-- TAB 5: COMITÉ, DOCUMENTOS Y VOTACIONES -->
+        <section id="tab-documentos" class="tab-content hidden">
+          <div class="card">
+            <div class="card-title">🏛️ Ficha Oficial del Comité</div>
+            <div class="bank-grid" id="ficha-comite"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🗳️ Votaciones y Encuestas Vecinales</div>
+            <div id="lista-votaciones" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">📄 Documentos Oficiales y Actas</div>
+            <div id="lista-documentos" class="item-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 6: EMPRENDIMIENTOS -->
+        <section id="tab-directorio" class="tab-content hidden">
+          <div class="card">
+            <div class="card-title">Publicar tu Emprendimiento o Servicio</div>
+            <form id="form-emprendimiento">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Nombre del Negocio / Servicio</label>
+                  <input type="text" id="emp-nombre" placeholder="Ej: Pan Amasado / Clases / Arreglos" required>
+                </div>
+                <div class="form-group">
+                  <label>Rubro</label>
+                  <input type="text" id="emp-categoria" placeholder="Ej: Comida, Electricidad, Costura" required>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>WhatsApp (con 569...)</label>
+                  <input type="tel" id="emp-telefono" placeholder="56912345678" required>
+                </div>
+                <div class="form-group">
+                  <label>Descripción breve</label>
+                  <input type="text" id="emp-desc" placeholder="Horarios, productos o servicios" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Publicar en Directorio</button>
+            </form>
+          </div>
+          <div id="lista-emprendimientos" class="item-list"></div>
+        </section>
+
+        <!-- TAB 7: MI PERFIL Y PATENTES -->
+        <section id="tab-perfil" class="tab-content hidden">
+          <div class="card">
+            <div class="card-title">👤 Mis Datos de Contacto y Vehículos</div>
+            <form id="form-perfil">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Casa / Pasaje</label>
+                  <input type="text" id="perf-casa-info" disabled style="background:var(--snow);">
+                </div>
+                <div class="form-group">
+                  <label>Nombre Residente / Familia</label>
+                  <input type="text" id="perf-nombre" required>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Teléfono / WhatsApp</label>
+                  <input type="tel" id="perf-tel" placeholder="+56912345678">
+                </div>
+                <div class="form-group">
+                  <label>Correo electrónico</label>
+                  <input type="email" id="perf-correo" placeholder="correo@ejemplo.cl">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>🚗 Mis Patentes (separadas por coma si tienes más de un vehículo)</label>
+                <input type="text" id="perf-patentes" placeholder="Ej: ABCD12, XYZW98" style="text-transform:uppercase;">
+              </div>
+              <div class="form-group">
+                <label>🔐 Cambiar PIN de acceso (déjalo en blanco si no deseas cambiarlo)</label>
+                <input type="password" id="perf-pin" inputmode="numeric" minlength="4" placeholder="Nuevo PIN (mínimo 4 dígitos)">
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Guardar Cambios de Mi Perfil</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- TAB 8: ADMINISTRACIÓN -->
+        <section id="tab-admin" class="tab-content hidden">
+          <div class="card">
+            <div class="card-title">🔗 Configuración General (Apps, WhatsApp y Valores)</div>
+            <form id="form-config">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Enlace personalizado Cámaras Hikvision (opcional)</label>
+                  <input type="text" id="cfg-camaras-url" placeholder="Déjalo vacío para abrir Hik-Connect automáticamente">
+                </div>
+                <div class="form-group">
+                  <label>Enlace personalizado Portón XHouse (o tel:+569...)</label>
+                  <input type="text" id="cfg-porton-url" placeholder="Déjalo vacío para abrir XHouse automáticamente">
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="form-group">
+                  <label>WhatsApp Alerta Vecinal</label>
+                  <input type="text" id="cfg-wa-seguridad" placeholder="569... o link de grupo">
+                </div>
+                <div class="form-group">
+                  <label>Cuota Pasaje ($)</label>
+                  <input type="number" id="cfg-monto" placeholder="5000">
+                </div>
+                <div class="form-group">
+                  <label>Cuota Cámaras ($)</label>
+                  <input type="number" id="cfg-monto-cam" placeholder="2000">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Guardar Configuración</button>
+            </form>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">👥 Registrar Nueva Casa / Vecino</div>
+              <form id="form-nuevo-usuario">
+                <div class="grid-2">
+                  <div class="form-group"><label>N° Casa (ej: 4111-Z)</label><input type="text" id="usr-casa" required></div>
+                  <div class="form-group"><label>PIN inicial</label><input type="text" id="usr-pin" value="1234" required></div>
+                </div>
+                <div class="form-group"><label>Nombre Familia / Residente</label><input type="text" id="usr-nombre" required></div>
+                <div class="grid-2">
+                  <div class="form-group"><label>Pasaje</label><input type="text" id="usr-pasaje" placeholder="Chislluma / Cosapilla"></div>
+                  <div class="form-group"><label>Teléfono</label><input type="text" id="usr-tel" placeholder="+569..."></div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label>Rol</label>
+                    <select id="usr-rol"><option value="vecino">Vecino</option><option value="admin">Administración</option></select>
+                  </div>
+                  <div class="form-group">
+                    <label>¿Cobra Cámaras?</label>
+                    <select id="usr-cam"><option value="No">No</option><option value="Si">Sí ($2.000)</option></select>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Guardar Vecino</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-title">🗳️ Crear Nueva Votación</div>
+              <form id="form-votacion">
+                <div class="form-group"><label>Pregunta</label><input type="text" id="vot-pregunta" placeholder="Ej: ¿Aprobamos arreglo de portón?" required></div>
+                <div class="form-group"><label>Opciones (separadas por coma)</label><input type="text" id="vot-opciones" placeholder="Sí, aprobar, No, esperar" required></div>
+                <button type="submit" class="btn btn-primary btn-full">Publicar Votación</button>
+              </form>
+
+              <hr style="margin:18px 0; border:none; border-top:1px solid var(--border);">
+
+              <div class="card-title">📄 Agregar Documento (Enlace Drive)</div>
+              <form id="form-documento">
+                <div class="form-group"><label>Título</label><input type="text" id="doc-titulo" placeholder="Ej: Acta Reunión" required></div>
+                <div class="grid-2">
+                  <div class="form-group"><label>Categoría</label><input type="text" id="doc-cat" placeholder="Acta / Reglamento" required></div>
+                  <div class="form-group"><label>Enlace URL</label><input type="url" id="doc-url" placeholder="https://drive.google.com/..." required></div>
+                </div>
+                <button type="submit" class="btn btn-secondary btn-full">Agregar Documento</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>🏘️ Casas Registradas y Recordatorio WhatsApp</span>
+              <input type="text" id="buscar-usuario" placeholder="Filtrar casa o nombre..." style="max-width:210px; padding:6px 12px; font-size:0.84rem;" oninput="renderUsuariosAdmin()">
+            </div>
+            <div id="lista-usuarios" class="item-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- NAV INFERIOR MÓVIL -->
+    <nav class="mobile-nav">
+      <button class="m-nav-btn active" data-tab="avisos" onclick="switchTab('avisos')"><span class="ico">📢</span>Inicio</button>
+      <button class="m-nav-btn" data-tab="cuotas" onclick="switchTab('cuotas')"><span class="ico">💳</span>Cuotas</button>
+      <button class="m-nav-btn" data-tab="seguridad" onclick="switchTab('seguridad')"><span class="ico">🛡️</span>Seguridad</button>
+      <button class="m-nav-btn" data-tab="incidencias" onclick="switchTab('incidencias')"><span class="ico">🛠️</span>Reportes</button>
+      <button class="m-nav-btn" data-tab="documentos" onclick="switchTab('documentos')"><span class="ico">🗳️</span>Comité</button>
+      <button class="m-nav-btn" data-tab="directorio" onclick="switchTab('directorio')"><span class="ico">🏪</span>Vecinos</button>
+      <button id="m-nav-admin" class="m-nav-btn hidden" data-tab="admin" onclick="switchTab('admin')"><span class="ico">⚙️</span>Admin</button>
+    </nav>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxKG-efiGDP52UzI5tLwjvCTV1rF4idS7BU4cSNM_A7umlpa_08VfjLsALvwQmNys/exec";
+    const LOGO_URL = "logo.png";
+
+    let currentUser = null;
+    let appData = {};
+    let cuotaFilter = "Todos";
+    const imgBuffers = { pago: "", incidencia: "", egreso: "" };
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("#login-logo, #mob-logo, #side-logo").forEach(img => img.src = LOGO_URL);
+      const today = new Date();
+      document.getElementById("pago-periodo").value = today.toISOString().slice(0, 7);
+      document.getElementById("egr-fecha").value = today.toISOString().slice(0, 10);
+
+      const saved = sessionStorage.getItem("cordillera_user_v3");
+      if (saved) {
+        currentUser = JSON.parse(saved);
+        enterApp();
+      }
+    });
+
+    const setLoading = (v) => document.getElementById("loader").classList.toggle("hidden", !v);
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 3400);
+    }
+
+    async function apiCall(payload) {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || "Error de conexión con la base de datos");
+      return json.data;
+    }
+
+    // LOGIN
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const casa = document.getElementById("login-casa").value.trim();
+      const pin = document.getElementById("login-pin").value.trim();
+      setLoading(true);
+      try {
+        const user = await apiCall({ action: "login", casa, pin });
+        currentUser = { ...user, pin };
+        sessionStorage.setItem("cordillera_user_v3", JSON.stringify(currentUser));
+        enterApp();
+      } catch (err) { showToast("❌ " + err.message); } finally { setLoading(false); }
+    });
+
+    function enterApp() {
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("app-screen").classList.remove("hidden");
+      const isAdmin = currentUser.rol === "admin";
+      document.getElementById("side-user-name").textContent = currentUser.nombre;
+      document.getElementById("side-user-role").textContent = isAdmin ? "Administración" : `Casa ${currentUser.casa}`;
+      document.getElementById("mob-user-label").textContent = isAdmin ? "Admin" : `Casa ${currentUser.casa}`;
+
+      document.getElementById("nav-admin-item").classList.toggle("hidden", !isAdmin);
+      document.getElementById("m-nav-admin").classList.toggle("hidden", !isAdmin);
+      document.getElementById("admin-aviso-box").classList.toggle("hidden", !isAdmin);
+      document.getElementById("admin-cuotas-filters").classList.toggle("hidden", !isAdmin);
+      document.getElementById("admin-egreso-box").classList.toggle("hidden", !isAdmin);
+      document.getElementById("cuotas-list-title").textContent = isAdmin ? "Gestión y Aprobación de Cuotas" : "Mis Cuotas Informadas";
+
+      loadAllData();
+    }
+
+    function logout() {
+      sessionStorage.removeItem("cordillera_user_v3");
+      location.reload();
+    }
+
+    function switchTab(tabName) {
+      const titles = {
+        avisos: "Inicio y Avisos", cuotas: "Cuotas y Caja", seguridad: "Seguridad y Patentes",
+        incidencias: "Reporte de Incidencias", documentos: "Comité y Votaciones",
+        directorio: "Emprendimientos Vecinales", perfil: "Mi Perfil y Patentes", admin: "Panel de Administración"
+      };
+      document.getElementById("page-title").textContent = titles[tabName] || "";
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn, .m-nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabName));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function loadAllData() {
+      setLoading(true);
+      try {
+        appData = await apiCall({ action: "getData", casa: currentUser.casa, pin: currentUser.pin });
+        if (appData.perfil) {
+          currentUser = { ...currentUser, ...appData.perfil };
+          sessionStorage.setItem("cordillera_user_v3", JSON.stringify(currentUser));
+        }
+        renderAll();
+      } catch (err) { showToast("❌ " + err.message); } finally { setLoading(false); }
+    }
+
+    function actualizarMontoPorConcepto() {
+      const c = appData.config || {};
+      const cuota = Number(c.MontoCuota || 5000);
+      const cam = Number(c.MontoCamaras || 2000);
+      const sel = document.getElementById("pago-concepto").value;
+      const inp = document.getElementById("pago-monto");
+      if (sel.includes("Cuota + Cámaras")) inp.value = cuota + cam;
+      else if (sel.includes("Cámaras")) inp.value = cam;
+      else if (sel.includes("Cuota Pasaje")) inp.value = cuota;
+    }
+
+    function renderAll() {
+      const isAdmin = currentUser.rol === "admin";
+      const c = appData.config || {};
+      const caja = appData.resumenCaja || { ingresosAprobados: 0, totalEgresos: 0, saldoCaja: 0 };
+      const cuotas = appData.cuotas || [];
+      const incs = appData.incidencias || [];
+      const mesActual = new Date().toISOString().slice(0, 7);
+
+      // Etiquetas apps
+      document.getElementById("home-porton-lbl").textContent = c.AppPortonNombre || "Portón XHouse";
+      document.getElementById("sec-porton-lbl").textContent = c.AppPortonNombre || "Portón XHouse";
+      document.getElementById("home-camaras-lbl").textContent = c.AppCamarasNombre || "Cámaras Hikvision";
+      document.getElementById("sec-camaras-lbl").textContent = c.AppCamarasNombre || "Cámaras Hikvision";
+
+      // KPIs Inicio
+      const dash = document.getElementById("dashboard-summary");
+      if (isAdmin) {
+        const pend = cuotas.filter(x => x.Estado === "Pendiente").length;
+        const incAbiertas = incs.filter(x => x.Estado !== "Resuelto").length;
+        const badge = document.getElementById("badge-pending-cuotas");
+        badge.textContent = pend;
+        badge.classList.toggle("hidden", pend === 0);
+
+        dash.innerHTML = `
+          <div class="kpi-card" style="cursor:pointer;" onclick="switchTab('cuotas')">
+            <span>Comprobantes por aprobar</span>
+            <strong style="color:${pend > 0 ? 'var(--terracotta)' : 'var(--sage-dark)'};">${pend}</strong>
+          </div>
+          <div class="kpi-card" style="cursor:pointer;" onclick="switchTab('cuotas')">
+            <span>Saldo actual en caja</span>
+            <strong style="color:var(--sage-dark);">$${Number(caja.saldoCaja).toLocaleString("es-CL")}</strong>
+          </div>
+          <div class="kpi-card" style="cursor:pointer;" onclick="switchTab('incidencias')">
+            <span>Incidencias abiertas</span>
+            <strong>${incAbiertas}</strong>
+          </div>`;
+      } else {
+        const pagoMes = cuotas.find(x => String(x.Periodo) === mesActual);
+        const estadoTxt = pagoMes ? (pagoMes.Estado === "Aprobado" ? "✅ Al día" : (pagoMes.Estado === "Pendiente" ? "⏳ En revisión" : "❌ Rechazado")) : "⚠️ Pendiente";
+        const estadoCol = pagoMes && pagoMes.Estado === "Aprobado" ? "var(--sage-dark)" : "var(--amber)";
+        dash.innerHTML = `
+          <div class="kpi-card" style="cursor:pointer;" onclick="switchTab('cuotas')">
+            <span>Mi cuota (${mesActual})</span>
+            <strong style="color:${estadoCol};">${estadoTxt}</strong>
+          </div>
+          <div class="kpi-card" style="cursor:pointer;" onclick="switchTab('cuotas')">
+            <span>Saldo en caja del pasaje</span>
+            <strong style="color:var(--sage-dark);">$${Number(caja.saldoCaja).toLocaleString("es-CL")}</strong>
+          </div>
+          <div class="kpi-card" style="cursor:pointer;" onclick="switchTab('documentos')">
+            <span>Votaciones pendientes</span>
+            <strong>${(appData.votaciones || []).filter(v => !v.MiVoto).length}</strong>
+          </div>`;
+      }
+
+      // KPIs Transparencia de Caja
+      document.getElementById("caja-kpis").innerHTML = `
+        <div class="kpi-card"><span>Ingresos aprobados</span><strong style="color:var(--sage-dark);">$${Number(caja.ingresosAprobados).toLocaleString("es-CL")}</strong></div>
+        <div class="kpi-card"><span>Gastos / Egresos</span><strong style="color:var(--terracotta);">$${Number(caja.totalEgresos).toLocaleString("es-CL")}</strong></div>
+        <div class="kpi-card"><span>Saldo disponible en caja</span><strong>$${Number(caja.saldoCaja).toLocaleString("es-CL")}</strong></div>`;
+
+      // Datos Bancarios
+      document.getElementById("bank-details").innerHTML = `
+        <div class="bank-item"><span>Banco</span><strong>${c.Banco || "BancoEstado"}</strong></div>
+        <div class="bank-item"><span>Tipo de Cuenta</span><strong>${c.TipoCuenta || "Chequera Electrónica"}</strong></div>
+        <div class="bank-item"><span>N° de Cuenta</span><strong>${c.NumeroCuenta || "29170760458"}</strong></div>
+        <div class="bank-item"><span>RUT</span><strong>${c.RUT || "65.185.193-9"}</strong></div>
+        <div class="bank-item"><span>Titular</span><strong>${c.Titular || "-"}</strong></div>
+        <div class="bank-item"><span>Correo</span><strong>${c.Correo || "auncostadocordillera@gmail.com"}</strong></div>`;
+
+      // Ficha Oficial del Comité
+      document.getElementById("ficha-comite").innerHTML = `
+        <div class="bank-item"><span>Organización</span><strong>${c.NombreComite || 'Comité "A un Costado de la Cordillera"'}</strong></div>
+        <div class="bank-item"><span>RUT</span><strong>${c.RUT || "65.185.193-9"}</strong></div>
+        <div class="bank-item"><span>Domicilio</span><strong>${c.Domicilio || "Rodrigo de Araya #4179-H, Macul"}</strong></div>
+        <div class="bank-item"><span>Personalidad Jurídica</span><strong>${c.PersonalidadJuridica || "N° 275789"}</strong></div>
+        <div class="bank-item"><span>Presidente</span><strong>${c.Presidente || "-"}</strong></div>
+        <div class="bank-item"><span>Secretaria</span><strong>${c.Secretaria || "-"}</strong></div>
+        <div class="bank-item"><span>Tesorera</span><strong>${c.Tesorera || "-"}</strong></div>
+        <div class="bank-item"><span>Vigencia Directiva</span><strong>${c.VigenciaDirectiva || "2025 - 2028"}</strong></div>`;
+
+      // Avisos
+      const avisos = appData.avisos || [];
+      document.getElementById("lista-avisos").innerHTML = avisos.length ? avisos.map(a => {
+        const badge = a.Prioridad === "Urgente" ? "badge-alert" : (a.Prioridad === "Importante" ? "badge-pending" : "badge-ok");
+        return `<div class="item-row">
+          <div class="item-top"><strong>${a.Titulo}</strong><span class="badge ${badge}">${a.Prioridad}</span></div>
+          <p style="font-size:0.9rem;">${a.Mensaje}</p>
+          <div class="item-meta">📅 ${a.Fecha} • Por ${a.Autor}</div>
+        </div>`;
+      }).join("") : `<div class="card">No hay avisos publicados aún.</div>`;
+
+      renderCuotas();
+      renderEgresos();
+      renderPatentes();
+
+      // Incidencias
+      document.getElementById("lista-incidencias").innerHTML = incs.length ? incs.map(i => {
+        const badge = i.Estado === "Resuelto" ? "badge-ok" : (i.Estado === "En Proceso" ? "badge-pending" : "badge-alert");
+        const fotoBtn = i.URLFoto ? `<a href="${i.URLFoto}" target="_blank" class="btn btn-outline btn-sm">📷 Ver Foto</a>` : "";
+        const adminCtrl = isAdmin ? `
+          <div style="display:flex; gap:6px; margin-top:6px;">
+            <button class="btn btn-outline btn-sm" onclick="cambiarEstadoInc('${i.ID}','En Proceso')">En Proceso</button>
+            <button class="btn btn-secondary btn-sm" onclick="cambiarEstadoInc('${i.ID}','Resuelto')">Marcar Resuelto</button>
+          </div>` : "";
+        return `<div class="item-row">
+          <div class="item-top"><strong>${i.Categoria} (Casa ${i.Casa})</strong><span class="badge ${badge}">${i.Estado}</span></div>
+          <p style="font-size:0.9rem;">${i.Descripcion}</p>
+          <div class="item-meta" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>📅 ${i.Fecha} • ${i.ID}</span> ${fotoBtn}
+          </div>
+          ${adminCtrl}
+        </div>`;
+      }).join("") : `<div class="card">Sin incidencias reportadas.</div>`;
+
+      // Votaciones
+      const vots = appData.votaciones || [];
+      document.getElementById("lista-votaciones").innerHTML = vots.length ? vots.map(v => {
+        const optsHtml = v.Opciones.map(op => {
+          const count = v.Conteo[op] || 0;
+          const pct = v.TotalVotos ? Math.round((count / v.TotalVotos) * 100) : 0;
+          const isMine = v.MiVoto === op;
+          return `<div class="poll-opt" onclick="${v.MiVoto ? "" : `emitirVoto('${v.ID}','${op.replace(/'/g, "\\'")}')`}">
+            <div class="poll-bar" style="width:${v.MiVoto ? pct : 0}%"></div>
+            <span>${isMine ? "✅ " : ""}${op}</span>
+            <span>${v.MiVoto ? `${pct}% (${count})` : "Votar"}</span>
+          </div>`;
+        }).join("");
+        return `<div class="item-row">
+          <div class="item-top"><strong>${v.Pregunta}</strong><span class="badge badge-ok">${v.TotalVotos} votos</span></div>
+          ${optsHtml}
+          <div class="item-meta">${v.MiVoto ? "Ya registraste el voto de tu casa." : "Toca una opción para votar (1 voto por casa)."}</div>
+        </div>`;
+      }).join("") : `<p style="color:var(--slate-soft); font-size:0.9rem;">No hay votaciones activas.</p>`;
+
+      // Documentos
+      const docs = appData.documentos || [];
+      document.getElementById("lista-documentos").innerHTML = docs.length ? docs.map(d => `
+        <div class="item-row" style="flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+          <div><strong>${d.Titulo}</strong><div class="item-meta">${d.Categoria} • ${d.Fecha}</div></div>
+          <a href="${d.URL}" target="_blank" class="btn btn-secondary btn-sm">Abrir</a>
+        </div>`).join("") : `<p style="color:var(--slate-soft); font-size:0.9rem;">No hay documentos cargados.</p>`;
+
+      // Emprendimientos
+      const emps = appData.emprendimientos || [];
+      document.getElementById("lista-emprendimientos").innerHTML = emps.length ? emps.map(e => `
+        <div class="item-row">
+          <div class="item-top"><strong>${e.NombreNegocio}</strong><span class="badge badge-ok">${e.Categoria}</span></div>
+          <p style="font-size:0.9rem;">${e.Descripcion}</p>
+          <div class="item-meta" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>Casa ${e.Casa}</span>
+            <a href="https://wa.me/${String(e.Telefono).replace(/\D/g,'')}" target="_blank" class="btn btn-primary btn-sm">💬 WhatsApp</a>
+          </div>
+        </div>`).join("") : `<div class="card">Aún no hay emprendimientos publicados. ¡Sé el primero!</div>`;
+
+      // Mi Perfil
+      const p = appData.perfil || currentUser;
+      document.getElementById("perf-casa-info").value = `Casa ${p.casa} ${p.pasaje ? '— ' + p.pasaje : ''}`;
+      document.getElementById("perf-nombre").value = p.nombre || "";
+      document.getElementById("perf-tel").value = p.telefono || "";
+      document.getElementById("perf-correo").value = p.correo || "";
+      document.getElementById("perf-patentes").value = p.patentes || "";
+      document.getElementById("perf-pin").value = "";
+
+      // Admin
+      if (isAdmin) {
+        document.getElementById("cfg-camaras-url").value = c.AppCamarasURL || "";
+        document.getElementById("cfg-porton-url").value = c.AppPortonURL || "";
+        document.getElementById("cfg-wa-seguridad").value = c.WhatsAppSeguridad || "";
+        document.getElementById("cfg-monto").value = c.MontoCuota || "5000";
+        document.getElementById("cfg-monto-cam").value = c.MontoCamaras || "2000";
+        renderUsuariosAdmin();
+      }
+    }
+
+    function setCuotaFilter(status, btn) {
+      cuotaFilter = status;
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCuotas();
+    }
+
+    function renderCuotas() {
+      const isAdmin = currentUser.rol === "admin";
+      const q = (document.getElementById("buscar-cuota")?.value || "").toLowerCase();
+      let cuotas = appData.cuotas || [];
+      if (isAdmin) {
+        if (cuotaFilter !== "Todos") cuotas = cuotas.filter(c => c.Estado === cuotaFilter);
+        if (q) cuotas = cuotas.filter(c => String(c.Casa).toLowerCase().includes(q) || String(c.Nombre).toLowerCase().includes(q));
+      }
+
+      document.getElementById("lista-cuotas").innerHTML = cuotas.length ? cuotas.map(p => {
+        const badge = p.Estado === "Aprobado" ? "badge-ok" : (p.Estado === "Rechazado" ? "badge-alert" : "badge-pending");
+        const link = p.URLComprobante ? `<a href="${p.URLComprobante}" target="_blank" class="btn btn-outline btn-sm">🧾 Ver Foto</a>` : "";
+        const reciboBtn = p.Estado === "Aprobado" ? `<button class="btn btn-secondary btn-sm" onclick='verRecibo(${JSON.stringify(p).replace(/'/g,"&#39;")})'>🏅 Recibo</button>` : "";
+        const adminBtns = (isAdmin && p.Estado === "Pendiente") ? `
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button class="btn btn-primary btn-sm" onclick="cambiarEstadoPago('${p.ID}','Aprobado')">✅ Aprobar</button>
+            <button class="btn btn-danger btn-sm" onclick="cambiarEstadoPago('${p.ID}','Rechazado')">❌ Rechazar</button>
+          </div>` : "";
+        return `<div class="item-row">
+          <div class="item-top">
+            <div>
+              <strong>${p.Periodo} — $${Number(p.Monto).toLocaleString("es-CL")}</strong>
+              <span class="badge badge-neutral" style="margin-left:4px;">${p.Concepto || "Cuota"}</span>
+              ${isAdmin ? `<div class="item-meta" style="margin-top:2px;">Casa <strong>${p.Casa}</strong> • ${p.Nombre}</div>` : ""}
+            </div>
+            <span class="badge ${badge}">${p.Estado}</span>
+          </div>
+          ${p.Nota ? `<div style="font-size:0.84rem;">📝 ${p.Nota}</div>` : ""}
+          <div class="item-meta" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>Fecha: ${p.FechaRegistro}</span>
+            <div style="display:flex; gap:6px;">${link} ${reciboBtn}</div>
+          </div>
+          ${adminBtns}
+        </div>`;
+      }).join("") : `<p style="color:var(--slate-soft); font-size:0.9rem;">No hay pagos registrados.</p>`;
+    }
+
+    function verRecibo(p) {
+      document.getElementById("recibo-body").innerHTML = `
+        <div><strong>Comprobante N°:</strong> ${p.ID}</div>
+        <div><strong>Casa:</strong> ${p.Casa}</div>
+        <div><strong>Residente:</strong> ${p.Nombre}</div>
+        <div><strong>Periodo:</strong> ${p.Periodo}</div>
+        <div><strong>Concepto:</strong> ${p.Concepto || "Cuota"}</div>
+        <div><strong>Monto Aprobado:</strong> $${Number(p.Monto).toLocaleString("es-CL")}</div>
+        <div><strong>Estado:</strong> APROBADO POR DIRECTIVA</div>`;
+      document.getElementById("modal-recibo").classList.remove("hidden");
+    }
+    function cerrarRecibo() { document.getElementById("modal-recibo").classList.add("hidden"); }
+
+    function renderEgresos() {
+      const egr = appData.egresos || [];
+      document.getElementById("lista-egresos").innerHTML = egr.length ? egr.map(e => `
+        <div class="item-row">
+          <div class="item-top">
+            <strong>${e.Descripcion}</strong>
+            <strong style="color:var(--terracotta);">-$${Number(e.Monto).toLocaleString("es-CL")}</strong>
+          </div>
+          <div class="item-meta" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>${e.Categoria} • ${e.Fecha}</span>
+            ${e.URLBoleta ? `<a href="${e.URLBoleta}" target="_blank" class="btn btn-outline btn-sm">🧾 Ver Boleta</a>` : ""}
+          </div>
+        </div>`).join("") : `<p style="color:var(--slate-soft); font-size:0.9rem;">Aún no se registran egresos.</p>`;
+    }
+
+    function renderPatentes() {
+      const q = (document.getElementById("buscar-patente")?.value || "").trim().toUpperCase();
+      let list = appData.directorioPatentes || [];
+      if (q) list = list.filter(x => x.patente.includes(q) || x.casa.toUpperCase().includes(q));
+      const box = document.getElementById("lista-patentes");
+      if (!list.length) {
+        box.innerHTML = `<p style="color:var(--slate-soft); font-size:0.88rem;">${q ? "No se encontró esa patente." : "Aún no hay patentes registradas. Agrega la tuya en Mi Perfil."}</p>`;
+        return;
+      }
+      box.innerHTML = list.map(x => {
+        const waNum = String(x.telefono || "").split(",")[0].replace(/\D/g, "");
+        const waBtn = waNum ? `<a href="https://wa.me/${waNum}?text=${encodeURIComponent('Hola vecino, te escribo por el vehículo patente ' + x.patente + ' en el pasaje.')}" target="_blank" class="btn btn-primary btn-sm">💬 Avisar</a>` : "";
+        return `<div class="item-row" style="flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:1rem; letter-spacing:1px;">🚘 ${x.patente}</strong>
+            <div class="item-meta">Casa <strong>${x.casa}</strong> (${x.pasaje}) • ${x.nombre}</div>
+          </div>
+          ${waBtn}
+        </div>`;
+      }).join("");
+    }
+
+    function renderUsuariosAdmin() {
+      const q = (document.getElementById("buscar-usuario")?.value || "").toLowerCase();
+      let usrs = appData.usuarios || [];
+      if (q) usrs = usrs.filter(u => u.Casa.toLowerCase().includes(q) || u.Nombre.toLowerCase().includes(q) || u.Pasaje.toLowerCase().includes(q));
+
+      const c = appData.config || {};
+      const mesActual = new Date().toISOString().slice(0, 7);
+      const cuotas = appData.cuotas || [];
+
+      document.getElementById("lista-usuarios").innerHTML = usrs.map(u => {
+        const pagoMes = cuotas.find(x => String(x.Casa).toUpperCase() === u.Casa.toUpperCase() && String(x.Periodo) === mesActual && x.Estado === "Aprobado");
+        const waNum = String(u.Telefono || "").split(",")[0].replace(/\D/g, "");
+        const msg = encodeURIComponent(`Hola vecino de Casa ${u.Casa}, te recordamos amablemente la cuota mensual (${mesActual}) del Comité A un Costado de la Cordillera.\n\nDatos transferencia:\n${c.Banco} - ${c.TipoCuenta} N° ${c.NumeroCuenta}\nRUT: ${c.RUT}\nCorreo: ${c.Correo}\n\nPuedes subir tu comprobante directo en el portal vecinal. ¡Muchas gracias!`);
+        const waBtn = (waNum && u.Rol !== "admin" && !pagoMes) ? `<a href="https://wa.me/${waNum}?text=${msg}" target="_blank" class="btn btn-secondary btn-sm">📲 Recordar Cuota</a>` : "";
+        return `<div class="item-row" style="flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong>Casa ${u.Casa}</strong> <span class="badge ${u.Rol === 'admin' ? 'badge-alert' : (pagoMes ? 'badge-ok' : 'badge-neutral')}">${u.Rol === 'admin' ? 'Admin' : (pagoMes ? 'Al día' : u.Pasaje)}</span>
+            <div class="item-meta">${u.Nombre} ${u.Telefono ? '• ' + u.Telefono : ''}</div>
+          </div>
+          ${waBtn}
+        </div>`;
+      }).join("");
+    }
+
+    // ACCESOS DIRECTOS INTELIGENTES (HIKVISION & XHOUSE)
+    function abrirApp(tipo) {
+      const c = appData.config || {};
+      const customUrl = tipo === "camaras" ? String(c.AppCamarasURL || "").trim() : String(c.AppPortonURL || "").trim();
+      if (customUrl) {
+        if (customUrl.startsWith("tel:")) window.location.href = customUrl;
+        else window.open(customUrl, "_blank");
+        return;
+      }
+
+      const ua = navigator.userAgent || "";
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+      if (tipo === "camaras") {
+        // Hik-Connect (Hikvision)
+        if (isAndroid) {
+          window.location.href = "intent://#Intent;package=com.connect.enduser;S.browser_fallback_url=https://play.google.com/store/apps/details?id=com.connect.enduser;end";
+        } else if (isIOS) {
+          window.location.href = "hikconnect://";
+          setTimeout(() => { window.open("https://apps.apple.com/cl/app/hik-connect-for-end-user/id1087803190", "_blank"); }, 1200);
+        } else {
+          window.open("https://www.hik-connect.com/", "_blank");
+        }
+      } else {
+        // XHouse IoT (Portón)
+        if (isAndroid) {
+          window.location.href = "intent://#Intent;package=com.xhouse.iot;S.browser_fallback_url=https://play.google.com/store/search?q=XHouse+IOT&c=apps;end";
+        } else if (isIOS) {
+          window.open("https://apps.apple.com/cl/search?term=XHouse+IOT", "_blank");
+        } else {
+          showToast("📱 Abre este botón desde tu celular para lanzar la app XHouse.");
+        }
+      }
+    }
+
+    function enviarAlertaVecinal() {
+      const c = appData.config || {};
+      const destino = String(c.WhatsAppSeguridad || "").trim();
+      const texto = encodeURIComponent(`🚨 ALERTA VECINAL — Casa ${currentUser.casa} (${currentUser.nombre}) solicita apoyo urgente en el pasaje.`);
+      if (destino.startsWith("http")) window.open(destino, "_blank");
+      else if (destino) window.open(`https://wa.me/${destino.replace(/\D/g, "")}?text=${texto}`, "_blank");
+      else window.open(`https://wa.me/?text=${texto}`, "_blank");
+    }
+
+    function copiarDatosBancarios() {
+      const c = appData.config || {};
+      const texto = `${c.Titular}\nRUT: ${c.RUT}\nBanco: ${c.Banco}\n${c.TipoCuenta}: ${c.NumeroCuenta}\nCorreo: ${c.Correo}`;
+      navigator.clipboard.writeText(texto).then(() => showToast("✅ Datos bancarios copiados al portapapeles"));
+    }
+
+    // COMPRESIÓN DE IMÁGENES
+    function comprimirImagen(event, key) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(1, 1000 / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          imgBuffers[key] = canvas.toDataURL("image/jpeg", 0.72);
+          const prevId = key === "pago" ? "pago-preview" : (key === "incidencia" ? "inc-preview" : null);
+          if (prevId) {
+            const prev = document.getElementById(prevId);
+            prev.src = imgBuffers[key];
+            prev.classList.remove("hidden");
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // --- ENVÍO DE FORMULARIOS ---
+    document.getElementById("form-pago").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!imgBuffers.pago) return showToast("⚠️ Adjunta la foto del comprobante");
+      setLoading(true);
+      try {
+        await apiCall({
+          action: "subirPago", casa: currentUser.casa, pin: currentUser.pin,
+          concepto: document.getElementById("pago-concepto").value,
+          periodo: document.getElementById("pago-periodo").value,
+          monto: document.getElementById("pago-monto").value,
+          nota: document.getElementById("pago-nota").value,
+          imagenBase64: imgBuffers.pago, mimeType: "image/jpeg"
+        });
+        e.target.reset();
+        document.getElementById("pago-periodo").value = new Date().toISOString().slice(0, 7);
+        actualizarMontoPorConcepto();
+        imgBuffers.pago = "";
+        document.getElementById("pago-preview").classList.add("hidden");
+        showToast("✅ Comprobante enviado para aprobación");
+        loadAllData();
+      } catch (err) { showToast("❌ " + err.message); } finally { setLoading(false); }
+    });
+
+    async function cambiarEstadoPago(id, estado) {
+      setLoading(true);
+      try {
+        await apiCall({ action: "actualizarPago", casa: currentUser.casa, pin: currentUser.pin, id, estado });
+        showToast(`✅ Pago marcado como ${estado}`);
+        loadAllData();
+      } catch (err) { showToast("❌ " + err.message); } finally { setLoading(false); }
+    }
+
+    document.getElementById("form-egreso").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setLoading(true);
+      try {
+        await apiCall({
+          action: "crearEgreso", casa: currentUser.casa, pin: currentUser.pin,
+          categoria: document.getElementById("egr-cat").value,
+          monto: document.getElementById("egr-monto").value,
+          fecha: document.getElementById("egr-fecha").value,
+          descripcion: document.getElementById("egr-desc").value,
+          imagenBase64: imgBuffers.egreso, mimeType: "image/jpeg"
+        });
+        e.target.reset();
+        imgBuffers.egreso = "";
+        showToast("✅ Egreso registrado en caja");
+        loadAllData();
+      } catch (err) { showToast("❌ " + err.message); } finally { setLoading(false); }
+    });
+
+    document.getElementById("form-perfil").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nuevoPin = document.getElementById("perf-pin").value.trim();
+      setLoading(true);
+      try {
+        await apiCall({
+          action: "actualizarPerfil", casa: currentUser.casa, pin: currentUser.pin,
+          nombre: document.getElementById("perf-nombre").value,
+          telefono: document.getElementById("perf-tel").value,
+          correo: document.getElementById("perf-correo").value,
+          patentes: document.getElementById("perf-patentes").value,
+          nuevoPin: nuevoPin
+        });
+        if (nuevoPin.length >= 4) {
+          currentUser.pin = nuevoPin;
+          sessionStorage.setItem("cordillera_user_v3", JSON.stringify(currentUser));
+        }
+        showToast("✅ Perfil y patentes actualizados");
+        loadAllData();
+      } catch (err) { showToast("❌ " + err.message); } finally { setLoading(false); }
+    });
+
+    document.getElementById("form-aviso").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setLoading(true);
+      try {
+        await apiCall({
+          action: "crearAviso", casa: currentUser.casa, pin: currentUser.pin,
+          titulo: document.getElementById("aviso-titulo").value,
+          prioridad: document.getElementById("aviso-prioridad").value,
+          mensaje: document.getElementById("aviso-mensaje").value
+        });
+        e.target.reset();
+        showToast("✅ Aviso publicado");
+        loadAllData();
+      } catch (err) { showToast("❌ " + err.message); } finally { setLoading(false); }
+    });
+
+    document.getElementById("form-incidencia").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setLoading(true);
+      try {
+        await apiCall({
+          action: "crearIncidencia", casa: currentUser.casa, pin: currentUser.pin,
+          categoria: document.getElementById("inc-categoria").value,
+          descripcion: document.getElementById("inc-descripcion").value,
+          imagenBase64: imgBuffers.incidencia, mimeType: "image/jpeg"
+        });
+        e.target.reset();
+        imgBuffers.incidencia = "";
+        document.getElementById("inc-preview").classList.add("hidden");
+        showToast("✅ Incidencia reportada");
+        loadAllData();
+      } catch (err) { showToast("❌ " + err.message); } finally { setLoading(false); }
+    });
+
+    async function cambiarEstadoInc(id, estado) {
+      setLoading(true);
+      try {
+        await apiCall({ action: "actualizarIncidencia", casa: currentUser.casa, pin: currentUser.pin, id, estado });
+        showToast(`✅ Incidencia: ${estado}`);
+        loadAllData();
+      } catch (err) { showToast("❌ " + err.message); } finally { setLoading(false); }
+    }
+
+    async function emitirVoto(idVotacion, opcion) {
+      setLoading(true);
+      try {
+        await apiCall({ action: "votar", casa: currentUser.casa, pin: currentUser.pin, idVotacion, opcion });
+        showToast("🗳️ ¡Voto registrado!");
+        loadAllData();
+      } catch (err) { showToast("❌ " + err.message); } finally { setLoading(false); }
+    }
+
+    document.getElementById("form-emprendimiento").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setLoading(true);
+      try {
+        await apiCall({
+          action: "crearEmprendimiento", casa: currentUser.casa, pin: currentUser.pin,
+          nombreNegocio: document.getElementById("emp-nombre").value,
+          categoria: document.getElementById("emp-categoria").value,
+          telefono: document.getElementById("emp-telefono").value,
+          descripcion: document.getElementById("emp-desc").value
+        });
+        e.target.reset();
+        showToast("✅ Emprendimiento publicado");
+        loadAllData();
+      } catch (err) { showToast("❌ " + err.message); } finally { setLoading(false); }
+    });
+
+    document.getElementById("form-config").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setLoading(true);
+      try {
+        await apiCall({
+          action: "actualizarConfig", casa: currentUser.casa, pin: currentUser.pin,
+          config: {
+            AppCamarasURL: document.getElementById("cfg-camaras-url").value.trim(),
+            AppPortonURL: document.getElementById("cfg-porton-url").value.trim(),
+            WhatsAppSeguridad: document.getElementById("cfg-wa-seguridad").value.trim(),
+            MontoCuota: document.getElementById("cfg-monto").value.trim(),
+            MontoCamaras: document.getElementById("cfg-monto-cam").value.trim()
+          }
+        });
+        showToast("✅ Configuración guardada");
+        loadAllData();
+      } catch (err) { showToast("❌ " + err.message); } finally { setLoading(false); }
+    });
+
+    document.getElementById("form-nuevo-usuario").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setLoading(true);
+      try {
+        await apiCall({
+          action: "crearUsuario", casa: currentUser.casa, pin: currentUser.pin,
+          nuevaCasa: document.getElementById("usr-casa").value,
+          nuevoPin: document.getElementById("usr-pin").value,
+          nuevoNombre: document.getElementById("usr-nombre").value,
+          nuevoPasaje: document.getElementById("usr-pasaje").value,
+          nuevoTelefono: document.getElementById("usr-tel").value,
+          nuevoRol: document.getElementById("usr-rol").value,
+          cobraCamaras: document.getElementById("usr-cam").value
+        });
+        e.target.reset();
+        showToast("✅ Vecino registrado");
+        loadAllData();
+      } catch (err) { showToast("❌ " + err.message); } finally { setLoading(false); }
+    });
+
+    document.getElementById("form-votacion").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setLoading(true);
+      try {
+        const opciones = document.getElementById("vot-opciones").value.split(",").map(s => s.trim()).filter(Boolean).join("|");
+        await apiCall({
+          action: "crearVotacion", casa: currentUser.casa, pin: currentUser.pin,
+          pregunta: document.getElementById("vot-pregunta").value, opciones
+        });
+        e.target.reset();
+        showToast("✅ Votación creada");
+        loadAllData();
+      } catch (err) { showToast("❌ " + err.message); } finally { setLoading(false); }
+    });
+
+    document.getElementById("form-documento").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setLoading(true);
+      try {
+        await apiCall({
+          action: "crearDocumento", casa: currentUser.casa, pin: currentUser.pin,
+          titulo: document.getElementById("doc-titulo").value,
+          categoria: document.getElementById("doc-cat").value,
+          url: document.getElementById("doc-url").value
+        });
+        e.target.reset();
+        showToast("✅ Documento agregado");
+        loadAllData();
+      } catch (err) { showToast("❌ " + err.message); } finally { setLoading(false); }
+    });
+  </script>
+</body>
+</html>
